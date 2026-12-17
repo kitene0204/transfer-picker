@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-header{background:var(--g);padding:12px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{background:var(--g);padding:12px max(22px,calc((100% - 1356px)/2));display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;cursor:pointer;flex:none}
 .brand img{width:38px;height:38px;border-radius:9px;background:#fff;padding:0}
 .search{flex:1;min-width:200px;max-width:520px;position:relative}
@@ -36,10 +36,17 @@ header button:hover{background:rgba(255,255,255,.32)}
 button.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
 button.pri:hover{background:var(--g2)}
 .status{font-size:12px;color:rgba(255,255,255,.9)}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:22px;max-width:1400px;margin:0 auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 240px;gap:28px;padding:22px;max-width:1400px;margin:0 auto;justify-content:center}
+#side{align-self:start;position:sticky;top:14px}
+.pt{width:100%;border-collapse:collapse;font-size:14px}
+.pt th,.pt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+.pt thead th{font-size:12px;color:var(--sub);border-bottom:2px solid var(--ink)}
+.pt td:last-child{font-weight:700;color:var(--g2);font-size:16px}
+.ptnote{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
+@media(max-width:1200px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}#side{grid-column:1/-1;position:static;max-width:420px;width:100%;justify-self:center}}
 @media(max-width:900px){main{grid-template-columns:1fr;padding:14px}}
-section{min-width:0}
-section h2{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 8px;padding:0 0 8px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:8px}
+section,aside{min-width:0}
+section h2,aside h2{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 8px;padding:0 0 8px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:8px}
 .count{font-size:13px;font-weight:700;color:var(--g2)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;align-items:center}
 .tools label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:5px}
@@ -56,6 +63,10 @@ input[type=checkbox]{accent-color:var(--g);width:16px;height:16px}
 .badge.cand{background:#fff;color:#8d9aa5;border:1.5px solid #c9d0d6}
 .empty-b{background:#f1f3f4;color:#b3bbc1}
 .grade{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:#f1f3f4;color:var(--sub);margin-left:6px;font-weight:400}
+.grade.g1{background:#ffe3e3;color:#c92a2a}
+.grade.g2{background:#ffe8cc;color:#d9480f}
+.grade.g3{background:#d0ebff;color:#1864ab}
+.grade.g4{background:#e5dbff;color:#5f3dc4}
 .vac{font-weight:700}
 .vac.p{color:var(--g2)}.vac.z{color:#999}.vac.n{color:#e5484d}
 .picks{display:flex;flex-direction:column}
@@ -85,7 +96,7 @@ input[type=checkbox]{accent-color:var(--g);width:16px;height:16px}
 .msg{padding:30px;text-align:center;color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
 .toast.on{opacity:1}
-@media print{header,.tools,.acts,.foot,.warn,#left,.toast{display:none}main{display:block;padding:0}.pick.slot{display:none}}
+@media print{#side,header,.tools,.acts,.foot,.warn,#left,.toast{display:none}main{display:block;padding:0}.pick.slot{display:none}}
 
 /* 글꼴: 메이플스토리체(눈누) 하나로 통일, 굵기 400 하나(원래 굵은 디자인)라 굵게는 따로 주지 않음 */
 :root{--f-body:'MaplestoryOTFBold','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--f-head:var(--f-body);--f-num:var(--f-body)}
@@ -138,6 +149,25 @@ button,.school .nm,.pick .t,section h2,.cdiv,.cur label,.stat b,.warn a{font-fam
     </div>
     <div class="warn">☁ 저장 버튼에 저장 코드를 넣으면 지망이 나만 아는 코드로 비공개 저장되어 집에서도 이어 볼 수 있어요. 왼쪽에서 학교를 누르면 비어 있는 가장 앞 지망에 들어가고, 다시 누르면 빠집니다. 번호 칸을 끌어 놓거나 ▲▼로 순서를 바꾸세요. 15지망 아래에 후보 1~5도 쓸 수 있고, 후보를 ▲로 올리거나 끌어서 1~15지망 안으로 올리면 밀려난 학교는 후보로 내려가요. 코드를 넣지 않으면 이 기기 브라우저에만 저장됩니다. 시트 자료는 변동이 많아 정확하지 않을 수 있으니 학교에 직접 확인하세요. <a href="explainer.html">사용 설명 보기</a></div>
   </section>
+  <aside id="side">
+    <h2>1년 승진점수</h2>
+    <table class="pt">
+      <thead><tr><th>학급 규모</th><th>1년 점수</th></tr></thead>
+      <tbody>
+        <tr><td>20학급 이하</td><td>0.108</td></tr>
+        <tr><td>21~30학급</td><td>0.12</td></tr>
+        <tr><td>31~42학급</td><td>0.132</td></tr>
+        <tr><td>43학급 이상</td><td>0.144</td></tr>
+      </tbody>
+    </table>
+    <div class="ptnote">학급 규모에 따른 1년 승진점수예요.</div>
+    <h2 style="margin-top:22px">실습학교 1년 점수</h2>
+    <table class="pt">
+      <thead><tr><th>구분</th><th>1년 점수</th></tr></thead>
+      <tbody><tr><td>교육실습(실습학교)</td><td>0.12</td></tr></tbody>
+    </table>
+    <div class="ptnote">월 0.01점 × 12개월 기준이에요.</div>
+  </aside>
 </main>
 <div class="toast" id="toast"></div>
 <script>
@@ -209,7 +239,7 @@ function renderList(){
   $('#list').innerHTML=a.length?a.map(s=>{const k=picks.indexOf(s.id);
     return `<div class="school ${k>=0?'picked':''}" data-id="${s.id}">
       <div class="badge ${k>=0?(k<NP?'r'+(k<3?0:1):'cand'):'empty-b'}">${k>=0?lab(k):'+'}</div>
-      <div style="min-width:0"><div class="nm">${s.id}${s.grade?`<span class="grade">${s.grade}급지</span>`:''}</div>
+      <div style="min-width:0"><div class="nm">${s.id}${s.grade?`<span class="grade g${s.grade}">${s.grade}급지</span>`:''}</div>
       <div class="meta">학급 ${fmt(s.cls)} → 27년 ${fmt(s.cls27)} · 실습 ${pracTxt(s)}${isRes(s)?` · 연구 ${s.research}`:''} · 빈자리 ${vacHtml(s.vac)}</div></div></div>`}).join(''):'<div class="msg">조건에 맞는 학교가 없어요</div>';
 }
 function renderPicks(){
@@ -221,7 +251,7 @@ function renderPicks(){
     if(!s){h+=`<div class="pick slot" data-i="${i}"><div class="rank">${lab(i)}</div><div>${i<NP?"비어 있음":"후보 자리"} · 왼쪽에서 학교를 눌러 넣으세요</div><div></div></div>`;continue}
     h+=`<div class="pick" draggable="true" data-i="${i}">
       <div class="rank ${i<NP?'r'+(i<3?0:1):'cand'}" title="끌어서 순서 바꾸기">${lab(i)}</div>
-      <div style="min-width:0"><div class="t">${s.id}${s.grade?`<span class="grade">${s.grade}급지</span>`:''}</div>
+      <div style="min-width:0"><div class="t">${s.id}${s.grade?`<span class="grade g${s.grade}">${s.grade}급지</span>`:''}</div>
         <div class="stats">
           <div class="stat"><small>학급수(26.9.1)</small><b>${fmt(s.cls)}</b></div>
           <div class="stat"><small>27년 예상 학급수</small><b>${fmt(s.cls27)}</b></div>
