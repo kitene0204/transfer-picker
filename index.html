@@ -120,6 +120,9 @@ button,.school .nm,.pick .t,section h2,.cdiv,.cur label,.stat b,.warn a{font-fam
         <option value="name">가나다순</option>
         <option value="vac">빈자리 많은 순</option>
         <option value="grade">급지 순</option>
+        <option value="cls">학급수 많은 순</option>
+        <option value="prac">실습학교 신청 학교 먼저</option>
+        <option value="res">연구학교 선정·운영 학교 먼저</option>
       </select>
       <label><input type="checkbox" id="onlyVac"> 빈자리 1 이상만</label>
     </div>
@@ -191,19 +194,23 @@ const by=id=>schools.find(s=>s.id===id);
 const fmt=v=>v==null?'-':v;
 function vacHtml(v){if(v==null)return '<span class="vac z">-</span>';return `<span class="vac ${v>0?'p':v<0?'n':'z'}">${v}</span>`}
 function pracTxt(s){return s.prac||'없음'}
+const isPrac=s=>+/신청|추진|지정|운영|선정/.test(s.prac||''),isRes=s=>+/선정|운영/.test(s.research||'');
 
 function renderList(){
   const q=$('#q').value.trim(),sort=$('#sort').value,only=$('#onlyVac').checked;
   let a=schools.filter(s=>s.id!==current&&s.id.includes(q)&&(!only||(s.vac||0)>0));
   if(sort=='name')a.sort((x,y)=>x.id.localeCompare(y.id,'ko'));
   else if(sort=='vac')a.sort((x,y)=>(y.vac??-99)-(x.vac??-99));
+  else if(sort=='cls')a.sort((x,y)=>(y.cls??-1)-(x.cls??-1)||x.order-y.order);
+  else if(sort=='prac')a.sort((x,y)=>isPrac(y)-isPrac(x)||x.order-y.order);
+  else if(sort=='res')a.sort((x,y)=>isRes(y)-isRes(x)||x.order-y.order);
   else if(sort=='grade')a.sort((x,y)=>(num(x.grade)??9)-(num(y.grade)??9)||x.order-y.order);
   $('#lcount').textContent=`${a.length}개교`;
   $('#list').innerHTML=a.length?a.map(s=>{const k=picks.indexOf(s.id);
     return `<div class="school ${k>=0?'picked':''}" data-id="${s.id}">
       <div class="badge ${k>=0?(k<NP?'r'+(k<3?0:1):'cand'):'empty-b'}">${k>=0?lab(k):'+'}</div>
       <div style="min-width:0"><div class="nm">${s.id}${s.grade?`<span class="grade">${s.grade}급지</span>`:''}</div>
-      <div class="meta">학급 ${fmt(s.cls)} → 27년 ${fmt(s.cls27)} · 실습 ${pracTxt(s)} · 빈자리 ${vacHtml(s.vac)}</div></div></div>`}).join(''):'<div class="msg">조건에 맞는 학교가 없어요</div>';
+      <div class="meta">학급 ${fmt(s.cls)} → 27년 ${fmt(s.cls27)} · 실습 ${pracTxt(s)}${isRes(s)?` · 연구 ${s.research}`:''} · 빈자리 ${vacHtml(s.vac)}</div></div></div>`}).join(''):'<div class="msg">조건에 맞는 학교가 없어요</div>';
 }
 function renderPicks(){
   $('#rcount').textContent=`${picks.length} / ${MAX}`;
