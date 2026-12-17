@@ -4,71 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>관내 전보 지망 정하기</title>
-<meta name="theme-color" content="#2f6fed">
+<meta name="theme-color" content="#1c4fa3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--sub:#667085;--line:#e3e7ef;--pri:#2f6fed;--pri-d:#1f55c4;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--chip:#eef3ff}
+:root{--bg:#f1e9d6;--paper:#fffdf6;--ink:#161616;--sub:#555;--red:#d9281c;--yel:#f6c40f;--blu:#1c4fa3;--line:#161616;--b:3px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:15px}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
-.brand img{width:32px;height:32px}
-.brand h1{font-size:18px;margin:0}
-.cur{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
-.cur label{font-weight:700;color:var(--sub)}
-select,input[type=search]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:15px;letter-spacing:-.01em}
+header{position:relative;overflow:hidden;background:var(--paper);border-bottom:var(--b) solid var(--line);padding:16px 22px 16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header::before{content:"";position:absolute;right:-30px;top:-46px;width:130px;height:130px;border-radius:50%;background:var(--red);z-index:0}
+header::after{content:"";position:absolute;right:92px;bottom:0;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:58px solid var(--blu);z-index:0}
+header>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.brand img{width:40px;height:40px;border:var(--b) solid var(--line)}
+.brand h1{font-size:22px;margin:0;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+.cur{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;padding-right:190px}
+@media(max-width:900px){.cur{padding-right:0;margin-left:0}header::before{opacity:.9}}
+.cur label{font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+select,input[type=search]{font:inherit;padding:8px 10px;border:var(--b) solid var(--line);border-radius:0;background:#fff;color:var(--ink);font-weight:700}
 select{min-width:170px}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;color:var(--ink)}
-button:hover{background:#f1f4fa}
-button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-button.pri:hover{background:var(--pri-d)}
-.status{font-size:12px;color:var(--sub)}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;padding:16px 18px;max-width:1500px;margin:0 auto}
-@media(max-width:900px){main{grid-template-columns:1fr}}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
-section h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.count{font-size:13px;color:var(--sub);font-weight:400}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+button{font:inherit;font-weight:800;cursor:pointer;border:var(--b) solid var(--line);background:#fff;border-radius:0;padding:7px 12px;color:var(--ink);box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+button:hover{background:var(--yel)}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+button:disabled{opacity:.3;box-shadow:none;cursor:default}
+button.pri{background:var(--blu);color:#fff}
+button.pri:hover{background:var(--red)}
+#sync{background:var(--yel)}
+.status{font-size:12px;font-weight:700;background:var(--paper);padding:2px 6px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:14px}}
+section{background:var(--paper);border:var(--b) solid var(--line);padding:0 14px 14px;min-width:0;box-shadow:8px 8px 0 var(--line)}
+#left{box-shadow:8px 8px 0 var(--blu)}
+#right{box-shadow:8px 8px 0 var(--red)}
+section h2{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin:0 -14px 14px;padding:10px 14px;border-bottom:var(--b) solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#left h2{background:var(--blu);color:#fff}
+#right h2{background:var(--red);color:#fff}
+.count{font-size:13px;font-weight:800;background:var(--yel);color:var(--ink);padding:1px 8px;border:2px solid var(--line)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .tools input[type=search]{flex:1;min-width:140px}
-.tools label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:4px}
-.list{max-height:calc(100vh - 210px);overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.tools label{font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px}
+input[type=checkbox]{accent-color:var(--red);width:16px;height:16px}
+.list{max-height:calc(100vh - 250px);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px 6px 4px 2px}
 @media(max-width:900px){.list{max-height:60vh}}
-.school{border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff}
-.school:hover{border-color:var(--pri);background:#f7f9ff}
-.school.picked{background:var(--chip);border-color:#b9ccff}
-.school .nm{font-weight:700}
-.school .meta{font-size:12.5px;color:var(--sub);margin-top:2px}
-.badge{min-width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
-.empty-b{background:#e5e8ef;color:#99a1b2}
-.grade{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:99px;background:#f0f2f7;color:var(--sub);margin-left:4px;font-weight:400}
-.vac{font-weight:700}
-.vac.p{color:var(--ok)}.vac.z{color:var(--sub)}.vac.n{color:var(--bad)}
-.picks{display:flex;flex-direction:column;gap:8px}
-.pick{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;background:#fff}
+.school{border:2px solid var(--line);padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;transition:transform .08s}
+.school:hover{background:#fff6cf;transform:translateX(3px)}
+.school.picked{background:var(--yel)}
+.school .nm{font-weight:900}
+.school .meta{font-size:12.5px;color:#333;margin-top:2px}
+.badge{min-width:30px;height:30px;padding:0 3px;background:var(--blu);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;border:2px solid var(--line)}
+.badge.r0{background:var(--red)}.badge.r1{background:var(--blu)}.badge.r2{background:var(--ink)}
+.badge.cand{border-radius:50%;background:#fff;color:var(--ink)}
+.empty-b{background:#fff;color:#999;border-style:dashed;border-color:#999}
+.grade{display:inline-block;font-size:11px;padding:0 6px;background:var(--ink);color:#fff;margin-left:6px;font-weight:700}
+.vac{font-weight:900}
+.vac.p{color:var(--blu)}.vac.z{color:#777}.vac.n{color:var(--red)}
+.picks{display:flex;flex-direction:column;gap:10px}
+.pick{border:var(--b) solid var(--line);padding:10px;display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:start;background:#fff}
 .pick.drag{opacity:.4}
-.pick.over{border-color:var(--pri);box-shadow:0 0 0 2px #cfdcff}
-.pick.slot{background:#fafbfd;border-style:dashed;color:#a0a8b8;align-items:center}
-.pick .rank{width:34px;height:34px;border-radius:10px;background:var(--pri);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:grab}
-.pick.slot .rank{background:#e5e8ef;color:#99a1b2;cursor:default}
-.pick .t{font-weight:700;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pick{grid-template-columns:34px 1fr}.acts{grid-column:1/-1;justify-content:flex-end}}
-.stat{background:#f6f8fc;border-radius:8px;padding:5px 8px}
-.stat small{display:block;color:var(--sub);font-size:11.5px}
-.stat b{font-size:14.5px}
-.note{margin-top:6px;font-size:12.5px;color:var(--warn);background:#fff8ec;border-radius:8px;padding:5px 8px}
-.acts{display:flex;gap:4px}
-.acts button{padding:4px 9px}
-.foot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.warn{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.5}
-.msg{padding:30px;text-align:center;color:var(--sub)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.pick.over{background:#fff6cf;box-shadow:inset 0 0 0 3px var(--yel)}
+.pick.slot{background:transparent;border:2px dashed #8a8472;color:#8a8472;align-items:center;font-weight:700}
+.pick .rank{width:40px;height:40px;background:var(--red);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:grab;border:2px solid var(--line)}
+.pick .rank.r0{background:var(--red)}.pick .rank.r1{background:var(--blu)}.pick .rank.r2{background:var(--yel);color:var(--ink)}
+.pick .rank.cand{border-radius:50%;background:#fff;color:var(--ink)}
+.pick.slot .rank{background:transparent;color:#8a8472;border:2px dashed #8a8472;cursor:default}
+.pick .t{font-weight:900;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px;border:2px solid var(--line)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pick{grid-template-columns:40px 1fr}.acts{grid-column:1/-1;justify-content:flex-end}}
+.stat{padding:5px 8px;border-right:2px solid var(--line);background:var(--paper)}
+.stat:last-child{border-right:0}
+@media(max-width:560px){.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:2px solid var(--line)}}
+.stat small{display:block;color:#444;font-size:11px;font-weight:700}
+.stat b{font-size:15px;font-weight:900}
+.note{margin-top:8px;font-size:12.5px;background:var(--yel);padding:5px 8px;border-left:6px solid var(--line);font-weight:600}
+.acts{display:flex;gap:6px}
+.acts button{padding:3px 9px;box-shadow:2px 2px 0 var(--line)}
+.foot{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.warn{font-size:12.5px;color:#333;margin-top:14px;line-height:1.55}
+.warn a{color:var(--blu);font-weight:800}
+.cdiv{margin:8px 0 0;display:flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;font-size:13px}
+.cdiv::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--yel);border:2px solid var(--line)}
+.cdiv::after{content:"";flex:1;height:3px;background:var(--line)}
+.cdiv small{font-weight:600;text-transform:none;color:#555}
+.msg{padding:30px;text-align:center;font-weight:700}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;font-weight:800;border:3px solid var(--yel);opacity:0;pointer-events:none;transition:.25s;z-index:20}
 .toast.on{opacity:1}
-@media print{header .cur,.tools,.acts,.foot,.warn,#left,.toast{display:none}main{display:block;padding:0}section{border:0}.pick.slot{display:none}}
+@media print{body{background:#fff}header::before,header::after{display:none}header .cur,.tools,.acts,.foot,.warn,#left,.toast{display:none}main{display:block;padding:0}section{border:0;box-shadow:none}.pick.slot{display:none}}
 </style>
 </head>
 <body>
@@ -77,6 +100,7 @@ section h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8p
   <div class="cur">
     <label for="curSel">현재 학교</label>
     <select id="curSel"><option value="">선택하세요</option></select>
+    <button id="sync" title="집·학교 어디서나 이어서 보려면 저장 코드를 넣으세요">☁ 저장 안 됨</button>
     <button id="refresh" title="시트에서 다시 불러오기">↻ 새로고침</button>
     <span class="status" id="status">불러오는 중…</span>
   </div>
@@ -104,15 +128,15 @@ section h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8p
       <button id="print">인쇄</button>
       <button id="clear">전체 지우기</button>
     </div>
-    <div class="warn">왼쪽에서 학교를 누르면 비어 있는 가장 앞 지망에 들어가고, 다시 누르면 빠집니다. 번호 칸을 끌어 놓거나 ▲▼로 순서를 바꾸세요. 선택한 내용은 이 기기 브라우저에만 저장됩니다. 시트 자료는 변동이 많아 정확하지 않을 수 있으니 학교에 직접 확인하세요. <a href="explainer.html">사용 설명 보기</a></div>
+    <div class="warn">☁ 저장 버튼에 저장 코드를 넣으면 지망이 나만 아는 코드로 비공개 저장되어 집에서도 이어 볼 수 있어요. 왼쪽에서 학교를 누르면 비어 있는 가장 앞 지망에 들어가고, 다시 누르면 빠집니다. 번호 칸을 끌어 놓거나 ▲▼로 순서를 바꾸세요. 15지망 아래에 후보 1~5도 쓸 수 있고, 후보를 ▲로 올리거나 끌어서 1~15지망 안으로 올리면 밀려난 학교는 후보로 내려가요. 코드를 넣지 않으면 이 기기 브라우저에만 저장됩니다. 시트 자료는 변동이 많아 정확하지 않을 수 있으니 학교에 직접 확인하세요. <a href="explainer.html">사용 설명 보기</a></div>
   </section>
 </main>
 <div class="toast" id="toast"></div>
 <script>
 const SHEET_ID='126KnU4B1JG5u8uns3h1haMiGl4q_38-jjSQwvbQbO6Y', GID='1231228832';
 const URL_CSV=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID}`;
-const MAX=15, KEY='transfer-picker-v1';
-let schools=[], picks=[], current='';
+const NP=15, NC=5, MAX=NP+NC, KEY='transfer-picker-v1';
+let schools=[], picks=[], current='', code='', cloudT=0, cloudOn=false;
 const $=s=>document.querySelector(s);
 
 function parseCSV(t){
@@ -150,13 +174,14 @@ function load(){
   }).catch(()=>{$('#status').textContent='시트를 불러오지 못했어요';
     if(!schools.length)$('#list').innerHTML='<div class="msg">시트를 불러오지 못했어요.<br>인터넷 연결과 시트 공유 설정(링크 보기 가능)을 확인하고 새로고침을 눌러 주세요.</div>'});
 }
-function save(){localStorage.setItem(KEY,JSON.stringify({picks,current}))}
-function restore(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');picks=o.picks||[];current=o.current||''}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify({picks,current,code}));cloudSave()}
+function restore(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');picks=o.picks||[];current=o.current||'';code=o.code||''}catch(e){}}
 function fillCur(){
   const s=$('#curSel');
   s.innerHTML='<option value="">선택하세요</option>'+[...schools].sort((a,b)=>a.id.localeCompare(b.id,'ko')).map(x=>`<option>${x.id}</option>`).join('');
   s.value=current;
 }
+const lab=i=>i<NP?String(i+1):'후'+(i-NP+1), full=i=>i<NP?(i+1)+'지망':'후보'+(i-NP+1);
 const by=id=>schools.find(s=>s.id===id);
 const fmt=v=>v==null?'-':v;
 function vacHtml(v){if(v==null)return '<span class="vac z">-</span>';return `<span class="vac ${v>0?'p':v<0?'n':'z'}">${v}</span>`}
@@ -171,7 +196,7 @@ function renderList(){
   $('#lcount').textContent=`${a.length}개교`;
   $('#list').innerHTML=a.length?a.map(s=>{const k=picks.indexOf(s.id);
     return `<div class="school ${k>=0?'picked':''}" data-id="${s.id}">
-      <div class="badge ${k>=0?'':'empty-b'}">${k>=0?k+1:'+'}</div>
+      <div class="badge ${k>=0?(k<NP?'r'+k%3:'cand'):'empty-b'}">${k>=0?lab(k):'+'}</div>
       <div style="min-width:0"><div class="nm">${s.id}${s.grade?`<span class="grade">${s.grade}급지</span>`:''}</div>
       <div class="meta">학급 ${fmt(s.cls)} → 27년 ${fmt(s.cls27)} · 실습 ${pracTxt(s)} · 빈자리 ${vacHtml(s.vac)}</div></div></div>`}).join(''):'<div class="msg">조건에 맞는 학교가 없어요</div>';
 }
@@ -179,10 +204,11 @@ function renderPicks(){
   $('#rcount').textContent=`${picks.length} / ${MAX}`;
   let h='';
   for(let i=0;i<MAX;i++){
+    if(i==NP)h+='<div class="cdiv">후보 <small>15지망까지 안 되었을 때 보는 순서</small></div>';
     const s=by(picks[i]);
-    if(!s){h+=`<div class="pick slot" data-i="${i}"><div class="rank">${i+1}</div><div>비어 있음 · 왼쪽에서 학교를 눌러 넣으세요</div><div></div></div>`;continue}
+    if(!s){h+=`<div class="pick slot" data-i="${i}"><div class="rank">${lab(i)}</div><div>${i<NP?"비어 있음":"후보 자리"} · 왼쪽에서 학교를 눌러 넣으세요</div><div></div></div>`;continue}
     h+=`<div class="pick" draggable="true" data-i="${i}">
-      <div class="rank" title="끌어서 순서 바꾸기">${i+1}</div>
+      <div class="rank ${i<NP?'r'+i%3:'cand'}" title="끌어서 순서 바꾸기">${lab(i)}</div>
       <div style="min-width:0"><div class="t">${s.id}${s.grade?`<span class="grade">${s.grade}급지</span>`:''}</div>
         <div class="stats">
           <div class="stat"><small>학급수(26.9.1)</small><b>${fmt(s.cls)}</b></div>
@@ -204,7 +230,7 @@ $('#q').oninput=$('#sort').onchange=$('#onlyVac').onchange=renderList;
 $('#refresh').onclick=()=>load().then(()=>toast('새로 불러왔어요'));
 $('#list').onclick=e=>{const el=e.target.closest('.school');if(!el)return;const id=el.dataset.id,k=picks.indexOf(id);
   if(k>=0)picks.splice(k,1);
-  else{if(picks.length>=MAX){toast('15지망까지 다 찼어요');return}picks.push(id)}
+  else{if(picks.length>=MAX){toast('후보 5까지 다 찼어요');return}picks.push(id)}
   render()};
 $('#picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.pick').dataset.i;
   if(b.dataset.a=='rm')picks.splice(i,1);
@@ -219,10 +245,38 @@ $('#picks').addEventListener('dragend',()=>{dragI=null;renderPicks()});
 $('#clear').onclick=()=>{if(picks.length&&confirm('지망을 모두 지울까요?')){picks=[];render()}};
 $('#print').onclick=()=>window.print();
 $('#copy').onclick=()=>{
-  const t=(current?`현재 학교: ${current}\n`:'')+picks.map((id,i)=>{const s=by(id);return `${i+1}지망 ${id} (학급 ${fmt(s.cls)}→${fmt(s.cls27)}, 실습 ${pracTxt(s)}, 빈자리 ${fmt(s.vac)})`}).join('\n');
+  const t=(current?`현재 학교: ${current}\n`:'')+picks.map((id,i)=>{const s=by(id);return `${full(i)} ${id} (학급 ${fmt(s.cls)}→${fmt(s.cls27)}, 실습 ${pracTxt(s)}, 빈자리 ${fmt(s.vac)})`}).join('\n');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요'),()=>{prompt('복사하세요',t)});
 };
-restore();renderPicks();load();
+const SB='https://ofmfkingnhykhwoopnfr.supabase.co',SBK='sb_publishable_Pj1WLAlRJdsobbMZ1pdR6g_Var70TvX';
+const rpc=(fn,body)=>fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok?r.json():r.json().then(e=>{throw new Error(e.message||'오류')}));
+function syncBtn(t){$('#sync').textContent=t}
+function cloudSave(){
+  if(!code||!cloudOn)return;clearTimeout(cloudSave.t);syncBtn('☁ 저장 중…');
+  cloudSave.t=setTimeout(()=>rpc('transfer_save',{p_code:code,p_data:{picks,current}}).then(()=>syncBtn('☁ 저장됨'),()=>syncBtn('☁ 저장 실패 (다시 시도)')),600);
+}
+async function connect(first){
+  syncBtn('☁ 불러오는 중…');
+  try{
+    const r=await rpc('transfer_load',{p_code:code});
+    cloudOn=true;
+    if(r&&(r.picks?.length||r.current)){
+      const same=JSON.stringify(r.picks)==JSON.stringify(picks)&&(r.current||'')==current;
+      if(!same&&(!first||!picks.length&&!current||confirm('저장 코드에 이미 저장된 지망이 있어요.\n확인 = 저장된 내용 불러오기 / 취소 = 지금 화면 내용으로 덮어쓰기'))){
+        picks=r.picks||[];current=r.current||'';fillCur();render();toast('저장된 지망을 불러왔어요');syncBtn('☁ 저장됨');return}
+    }
+    save();
+  }catch(e){cloudOn=false;syncBtn('☁ 연결 실패');toast('저장 서버에 연결하지 못했어요')}
+}
+$('#sync').onclick=()=>{
+  const c=prompt('저장 코드를 입력하세요 (6자 이상, 나만 아는 글자).\n집·학교 어디서든 같은 코드를 넣으면 내 지망이 이어져요.\n비우고 확인하면 연결을 끊어요.',code);
+  if(c===null)return;
+  code=c.trim();
+  if(!code){cloudOn=false;syncBtn('☁ 저장 안 됨');save();return}
+  if(code.length<6){toast('6자 이상이어야 해요');code='';return}
+  connect(true);
+};
+restore();renderPicks();load().then(()=>{if(code)connect(false)});
 setInterval(load,120000);
 </script>
 </body>
