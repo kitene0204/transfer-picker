@@ -83,6 +83,13 @@ input[type=checkbox]{accent-color:var(--g);width:16px;height:16px}
 .stat{background:#f6f8f9;border-radius:8px;padding:5px 8px;min-width:0}
 .stat small{display:block;color:var(--sub);font-size:11px}
 .stat b{font-size:14px}
+.b1{--bc:#0b7285;--bb:#d3f3f8}.b2{--bc:#4c7a0b;--bb:#e6f6c8}.b3{--bc:#b35c00;--bb:#ffecb3}.b4{--bc:#343a40;--bb:#dbe0e5}
+.stat[class*=" b"]{background:var(--bb)}.stat[class*=" b"] b,.stat[class*=" b"] small{color:var(--bc)}
+.bd{color:var(--bc);background:var(--bb);border-radius:6px;padding:0 5px}
+.pt td.bl{color:var(--bc);background:var(--bb)}
+
+.pr.y{color:#e8590c;background:#fff0e0;border-radius:6px;padding:0 6px}
+.pr.n{color:#8a949c}
 .note{margin-top:8px;font-size:12.5px;color:#6b6b6b;background:#fff8e1;border-radius:8px;padding:6px 10px}
 .acts{display:flex;gap:4px}
 .acts button{padding:3px 9px;color:#555}
@@ -154,10 +161,10 @@ button,.school .nm,.pick .t,section h2,.cdiv,.cur label,.stat b,.warn a{font-fam
     <table class="pt">
       <thead><tr><th>학급 규모</th><th>1년 점수</th></tr></thead>
       <tbody>
-        <tr><td>20학급 이하</td><td>0.108</td></tr>
-        <tr><td>21~30학급</td><td>0.12</td></tr>
-        <tr><td>31~42학급</td><td>0.132</td></tr>
-        <tr><td>43학급 이상</td><td>0.144</td></tr>
+        <tr><td class="bl b1">20학급 이하</td><td>0.108</td></tr>
+        <tr><td class="bl b2">21~30학급</td><td>0.12</td></tr>
+        <tr><td class="bl b3">31~42학급</td><td>0.132</td></tr>
+        <tr><td class="bl b4">43학급 이상</td><td>0.144</td></tr>
       </tbody>
     </table>
     <div class="ptnote">학급 규모에 따른 1년 승진점수예요.</div>
@@ -223,7 +230,9 @@ const lab=i=>i<NP?String(i+1):'후'+(i-NP+1), full=i=>i<NP?(i+1)+'지망':'후�
 const by=id=>schools.find(s=>s.id===id);
 const fmt=v=>v==null?'-':v;
 function vacHtml(v){if(v==null)return '<span class="vac z">-</span>';return `<span class="vac ${v>0?'p':v<0?'n':'z'}">${v}</span>`}
+const band=n=>n==null?0:n<=20?1:n<=30?2:n<=42?3:4;
 function pracTxt(s){return s.prac||'없음'}
+function pracHtml(s){const t=pracTxt(s);return `<span class="pr ${/신청|추진|지정|운영|선정/.test(t)?'y':'n'}">${t}</span>`}
 const isPrac=s=>+/신청|추진|지정|운영|선정/.test(s.prac||''),isRes=s=>+/선정|운영/.test(s.research||'');
 
 function renderList(){
@@ -240,7 +249,7 @@ function renderList(){
     return `<div class="school ${k>=0?'picked':''}" data-id="${s.id}">
       <div class="badge ${k>=0?(k<NP?'r'+(k<3?0:1):'cand'):'empty-b'}">${k>=0?lab(k):'+'}</div>
       <div style="min-width:0"><div class="nm">${s.id}${s.grade?`<span class="grade g${s.grade}">${s.grade}급지</span>`:''}</div>
-      <div class="meta">학급 ${fmt(s.cls)} → 27년 ${fmt(s.cls27)} · 실습 ${pracTxt(s)}${isRes(s)?` · 연구 ${s.research}`:''} · 빈자리 ${vacHtml(s.vac)}</div></div></div>`}).join(''):'<div class="msg">조건에 맞는 학교가 없어요</div>';
+      <div class="meta">학급 <span class="bd b${band(s.cls)}">${fmt(s.cls)}</span> → 27년 ${fmt(s.cls27)} · 실습 ${pracHtml(s)}${isRes(s)?` · 연구 ${s.research}`:''} · 빈자리 ${vacHtml(s.vac)}</div></div></div>`}).join(''):'<div class="msg">조건에 맞는 학교가 없어요</div>';
 }
 function renderPicks(){
   $('#rcount').textContent=`${picks.length} / ${MAX}`;
@@ -253,9 +262,9 @@ function renderPicks(){
       <div class="rank ${i<NP?'r'+(i<3?0:1):'cand'}" title="끌어서 순서 바꾸기">${lab(i)}</div>
       <div style="min-width:0"><div class="t">${s.id}${s.grade?`<span class="grade g${s.grade}">${s.grade}급지</span>`:''}</div>
         <div class="stats">
-          <div class="stat"><small>학급수(26.9.1)</small><b>${fmt(s.cls)}</b></div>
+          <div class="stat b${band(s.cls)}"><small>학급수(26.9.1)</small><b>${fmt(s.cls)}</b></div>
           <div class="stat"><small>27년 예상 학급수</small><b>${fmt(s.cls27)}</b></div>
-          <div class="stat"><small>실습학교 추진</small><b>${pracTxt(s)}</b></div>
+          <div class="stat"><small>실습학교 추진</small><b>${pracHtml(s)}</b></div>
           <div class="stat"><small>빈자리</small><b>${vacHtml(s.vac)}</b></div>
         </div>
         ${s.note?`<div class="note">${s.note.replace(/</g,'&lt;')}</div>`:''}</div>
