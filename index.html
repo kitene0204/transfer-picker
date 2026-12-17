@@ -9,13 +9,9 @@
 <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/kotrahope@0.1.0/index.css">
 <link rel="manifest" href="site.webmanifest">
 <style>
-@font-face{font-family:'BMDOHYEON';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/BMDOHYEON.woff') format('woff');font-weight:normal;font-display:swap}
-@font-face{font-family:'Heejoy';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Heejoy';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Heejoy';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'CookieRun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Bold00.woff') format('woff');font-weight:700;font-display:swap}
 :root{--g:#03C75A;--g2:#02b350;--gbg:#e8f9ef;--ink:#222;--sub:#777;--line:#e8e8e8;--bg:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:15px}
@@ -89,8 +85,9 @@ input[type=checkbox]{accent-color:var(--g);width:16px;height:16px}
 .toast.on{opacity:1}
 @media print{header,.tools,.acts,.foot,.warn,#left,.toast{display:none}main{display:block;padding:0}.pick.slot{display:none}}
 
-/* 글꼴: 본문 희조이 · 이름/제목/버튼 배민 도현 · 숫자 쿠키런 */
-:root{--f-body:'Heejoy',"Malgun Gothic",sans-serif;--f-head:'BMDOHYEON','Heejoy',sans-serif;--f-num:'CookieRun','BMDOHYEON',sans-serif}
+/* 글꼴: 코트라 희망체(눈누) 하나로 통일, 굵기 400만 있어서 굵게는 쓰지 않음 */
+:root{--f-body:'KOTRAHOPE','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--f-head:var(--f-body);--f-num:var(--f-body)}
+*,*::before,*::after{font-weight:400!important}
 body,select,input,button{font-family:var(--f-body)}
 button,.school .nm,.pick .t,section h2,.cdiv,.cur label,.stat b,.warn a{font-family:var(--f-head);font-weight:400}
 .school .nm,.pick .t{font-size:16px}
