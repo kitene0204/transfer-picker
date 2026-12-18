@@ -79,8 +79,8 @@ input[type=checkbox]{accent-color:var(--g);width:16px;height:16px}
 .pick .rank.cand{color:#8d9aa5;font-size:15px;font-weight:700;padding-top:4px}
 .pick.slot .rank{color:#d3d8dc;cursor:default;font-weight:700}
 .pick .t{font-weight:700;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
-.stat{background:#f6f8f9;border-radius:8px;padding:5px 8px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(max-content,1fr)) minmax(max-content,.7fr);gap:5px;margin-top:8px}
+.stat{background:#f6f8f9;border-radius:8px;padding:5px 6px;min-width:0}
 .stat small{display:block;color:var(--sub);font-size:11px}
 .stat b{font-size:14px}
 .b1{--bc:#0b7285;--bb:#d3f3f8}.b2{--bc:#4c7a0b;--bb:#e6f6c8}.b3{--bc:#b35c00;--bb:#ffecb3}.b4{--bc:#343a40;--bb:#dbe0e5}
@@ -103,6 +103,7 @@ input[type=checkbox]{accent-color:var(--g);width:16px;height:16px}
 .msg{padding:30px;text-align:center;color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
 .toast.on{opacity:1}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pick:not(.slot){grid-template-columns:28px minmax(0,1fr)}.pick .acts{grid-column:2}}
 @media print{#side,header,.tools,.acts,.foot,.warn,#left,.toast{display:none}main{display:block;padding:0}.pick.slot{display:none}}
 
 /* 글꼴: 메이플스토리체(눈누) 하나로 통일, 굵기 400 하나(원래 굵은 디자인)라 굵게는 따로 주지 않음 */
@@ -114,7 +115,7 @@ button,.school .nm,.pick .t,section h2,.cdiv,.cur label,.stat b,.warn a{font-fam
 .badge,.pick .rank,.count,.vac{font-family:var(--f-num);font-weight:700}
 .pick .rank.cand,.badge.cand{font-size:13px}
 .meta,.stat small,.note,.warn,.status{font-weight:500}
-.school .meta{font-size:13px;color:#555}.stat small{font-size:11px;color:#666;line-height:1.25}.warn{color:#666;font-size:13px}
+.school .meta{font-size:13px;color:#555}.stat small{font-size:11px;color:#666;line-height:1.25;white-space:nowrap}.warn{color:#666;font-size:13px}
 </style>
 </head>
 <body>
@@ -154,7 +155,7 @@ button,.school .nm,.pick .t,section h2,.cdiv,.cur label,.stat b,.warn a{font-fam
       <button id="print">인쇄</button>
       <button id="clear">전체 지우기</button>
     </div>
-    <div class="warn">☁ 저장 버튼에 저장 코드를 넣으면 지망이 나만 아는 코드로 비공개 저장되어 집에서도 이어 볼 수 있어요. 왼쪽에서 학교를 누르면 비어 있는 가장 앞 지망에 들어가고, 다시 누르면 빠집니다. 번호 칸을 끌어 놓거나 ▲▼로 순서를 바꾸세요. 15지망 아래에 후보 1~5도 쓸 수 있고, 후보를 ▲로 올리거나 끌어서 1~15지망 안으로 올리면 밀려난 학교는 후보로 내려가요. 코드를 넣지 않으면 이 기기 브라우저에만 저장됩니다. 시트 자료는 변동이 많아 정확하지 않을 수 있으니 학교에 직접 확인하세요. <a href="explainer.html">사용 설명 보기</a></div>
+    <div class="warn">☁ 저장 버튼에 저장 코드를 넣으면 지망이 나만 아는 코드로 비공개 저장되어 집에서도 이어 볼 수 있어요. 왼쪽에서 학교를 누르면 비어 있는 가장 앞 지망에 들어가고, 다시 누르면 빠집니다. 번호 칸을 끌어 놓거나 ▲▼로 순서를 바꾸세요. 15지망 아래에 후보 1~7도 쓸 수 있고, 후보를 ▲로 올리거나 끌어서 1~15지망 안으로 올리면 밀려난 학교는 후보로 내려가요. 코드를 넣지 않으면 이 기기 브라우저에만 저장됩니다. 시트 자료는 변동이 많아 정확하지 않을 수 있으니 학교에 직접 확인하세요. <a href="explainer.html">사용 설명 보기</a></div>
   </section>
   <aside id="side">
     <h2>1년 승진점수</h2>
@@ -191,7 +192,7 @@ button,.school .nm,.pick .t,section h2,.cdiv,.cur label,.stat b,.warn a{font-fam
 <script>
 const SHEET_ID='126KnU4B1JG5u8uns3h1haMiGl4q_38-jjSQwvbQbO6Y', GID='1231228832';
 const URL_CSV=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID}`;
-const NP=15, NC=5, MAX=NP+NC, KEY='transfer-picker-v1';
+const NP=15, NC=7, MAX=NP+NC, KEY='transfer-picker-v1';
 let schools=[], picks=[], current='', code='', cloudT=0, cloudOn=false;
 const $=s=>document.querySelector(s);
 
@@ -274,7 +275,7 @@ function renderPicks(){
       <div style="min-width:0"><div class="t">${s.id}${s.grade?`<span class="grade g${s.grade}">${s.grade}급지</span>`:''}</div>
         <div class="stats">
           <div class="stat b${band(s.cls)}"><small>학급수(26.9.1)</small><b>${fmt(s.cls)}</b></div>
-          <div class="stat"><small>27년 예상 학급수</small><b>${fmt(s.cls27)}</b></div>
+          <div class="stat b${band(s.cls27)}"><small>27년 예상 학급수</small><b>${fmt(s.cls27)}</b></div>
           <div class="stat"><small>실습학교 추진</small><b>${pracHtml(s)}</b></div>
           <div class="stat"><small>빈자리</small><b>${vacHtml(s.vac)}</b></div>
         </div>
@@ -292,12 +293,12 @@ $('#q').oninput=$('#sort').onchange=$('#onlyVac').onchange=renderList;
 $('#refresh').onclick=()=>load().then(()=>toast('새로 불러왔어요'));
 $('#list').onclick=e=>{const el=e.target.closest('.school');if(!el)return;const id=el.dataset.id,k=picks.indexOf(id);
   if(k>=0)picks.splice(k,1);
-  else{if(picks.length>=MAX){toast('후보 5까지 다 찼어요');return}picks.push(id)}
+  else{if(picks.length>=MAX){toast('후보 7까지 다 찼어요');return}picks.push(id)}
   render()};
 $('#picks').addEventListener('change',e=>{const inp=e.target.closest('.go');if(!inp)return;
   const i=+inp.closest('.pick').dataset.i,v=inp.value.trim().replace(/\s/g,'');inp.value='';if(!v)return;
   let to=/^(후|후보)\d+$/.test(v)?NP+(+v.replace(/\D/g,''))-1:/^\d+$/.test(v)?+v-1:-1;
-  if(to<0||to>=MAX){toast('1~15 또는 후1~후5로 적어 주세요');return}
+  if(to<0||to>=MAX){toast('1~15 또는 후1~후7로 적어 주세요');return}
   to=Math.min(to,picks.length-1);if(to===i){render();return}
   const [m]=picks.splice(i,1);picks.splice(to,0,m);render();toast(`${full(to)}로 옮겼어요`)});
 $('#picks').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('go'))e.target.blur()});
